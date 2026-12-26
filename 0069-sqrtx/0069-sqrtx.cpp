@@ -1,24 +1,35 @@
 class Solution {
 public:
     int mySqrt(int x) {
- 
-        if (x == 0) {
-            return 0;
+        if (x == 0 || x == 1) {
+            return x;
         }
 
-        for (int i = 1; i <= x; i++) {
-            long long m = 1LL * i * i;
-            long long n = 1LL * (i - 1) * (i - 1);
+        int low = 0;
+        int high = x;
 
-            if (n < x && x< m) {
-                return i - 1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            long long m = 1LL * mid * mid;
+            long long n = 1LL * (mid - 1) * (mid - 1);
+
+            if (x == m) {
+                return mid;
             }
-            else if (m == x) {
-                return i;
+            else if (n < x && x < m) {
+                return mid - 1;
+            }
+            else {
+                if (m < x) {
+                    low = mid + 1;
+                }
+                else {
+                    high = mid - 1;
+                }
             }
         }
 
         return 0;
     }
 };
-    
