@@ -8,7 +8,8 @@ public:
 
         int maxi = *max_element(bloomDay.begin(), bloomDay.end());
 
-        int low = 1, high = maxi;
+         int low = *min_element(bloomDay.begin(), bloomDay.end());
+         int high = maxi;
         int ans = -1;
 
         while (low <= high) {
